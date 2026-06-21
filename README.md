@@ -1,2 +1,48 @@
-# portal-ssl-guide
-HTML page archive and documentation
+# Portal SSL Guide
+
+本仓库用于归档和发布多个独立 HTML 页面。页面内容主要围绕 SSL/TLS 相关知识的展示、测试与参考，不针对任何特定域名或网站。
+
+## 项目简介
+
+这是一个静态 HTML 页面集合仓库。每个页面均为独立文件，无后端依赖，可直接通过浏览器访问。适合用于快速查阅 SSL 相关演示页面或作为技术参考素材存档。
+
+## 目录说明
+
+```
+portal-ssl-guide/
+├── index.html          # 项目入口页
+├── pages/              # 归档的独立 HTML 页面
+│   ├── page-1.html
+│   ├── page-2.html
+│   └── ...
+└── assets/             # 静态资源文件（如 CSS、图片等）
+    └── ...
+```
+
+- `index.html`：仓库的主页，提供页面导航或简要说明。
+- `pages/`：存放所有归档的独立 HTML 页面，每个文件可独立运行。
+- `assets/`：存放页面共用的样式、图片或其他静态资源。
+
+## 页面归档说明
+
+- 每个 HTML 页面均为独立完整的文件，不依赖外部接口或数据库。
+- 页面内容以 SSL/TLS 相关技术演示或知识展示为主，无商业推广信息。
+- 归档页面仅供学习参考，不构成任何形式的建议或保证。
+
+## 维护说明
+
+- 本仓库由维护者不定期更新，添加新的页面或修正已有内容。
+- 欢迎提交 Issue 或 Pull Request 提供改进建议或新增页面。
+- 所有贡献需确保不包含具体域名、网址或营销内容，保持页面内容中立。
+
+## 使用方式
+
+1. 克隆本仓库到本地：
+   ```bash
+   git clone https://github.com/your-username/portal-ssl-guide.git
+   ```
+2. 直接在浏览器中打开 `index.html` 或 `pages/` 下的任意页面即可查看。
+
+## 许可
+
+本项目采用 MIT 许可证。详情请参见 [LICENSE](LICENSE) 文件。
