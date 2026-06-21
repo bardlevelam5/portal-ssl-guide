@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识库 · 持续关注 jrs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f5f7;
+            color: #1e2a41;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ---- 卡片通用设计 ---- */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9ebf0;
+            padding: 1.75rem 2rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 8px 28px rgba(0, 0, 0, 0.04);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #eef0f4;
+            color: #1e2a41;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 1.2rem 0 0.5rem;
+            color: #2d3a54;
+        }
+
+        .text-muted {
+            color: #5e6b82;
+            font-size: 0.95rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #edf2f9;
+            color: #1e3a5f;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.1rem 0.65rem;
+            border-radius: 20px;
+            border: 1px solid #d9e1ec;
+            margin-right: 0.4rem;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin: 0.6rem 0;
+        }
+
+        /* ---- hero 区 ---- */
+        .hero {
+            background: linear-gradient(145deg, #f9fafc, #eef1f6);
+            border: 1px solid #dfe3ec;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #121f34;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #2f3c56;
+            max-width: 720px;
+            margin-top: 0.7rem;
+        }
+
+        .hero .meta-line {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: #5e6e86;
+            border-left: 2px solid #b7c4d6;
+            padding-left: 1rem;
+        }
+
+        /* ---- 链接风格 ---- */
+        a {
+            color: #165b99;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #b7cde0;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        a:hover {
+            color: #0a3c6b;
+            border-bottom: 1px solid #0a3c6b;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #bbc8db;
+            border-radius: 30px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3b5e;
+            transition: 0.15s;
+            cursor: default;
+        }
+
+        .btn-outline:hover {
+            background: #e9eef6;
+            border-color: #8fa7c2;
+        }
+
+        /* ---- 提示区装饰 ---- */
+        .note {
+            background: #f8faff;
+            border-left: 4px solid #7699c7;
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+        }
+
+        .faq-item {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #e9ebf0;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 550;
+            color: #1e2e47;
+        }
+
+        .faq-a {
+            font-size: 0.95rem;
+            color: #3d4b64;
+            margin-top: 0.15rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e6ee;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        .inline-link-sentence {
+            background: #f2f5fa;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            border: 1px solid #e0e6ef;
+        }
+
+        /* ---- 响应式 ---- */
+        @media (max-width: 768px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+            .card {
+                padding: 1.25rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .grid-2col, .grid-3col {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .hero {
+                padding: 1.8rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-container">
+
+    <!-- hero 区域 -->
+    <div class="hero">
+        <h1>知识库 · 目录</h1>
+        <p>面向持续访问者与收藏用户的轻量型资料索引。聚合关于 <a href="https://portal-ssl-jrs.com">jrs</a> 的基础信息、模块分类与常见关注点，便于下次回看时快速定位。</p>
+        <div class="meta-line">
+            <span class="badge">再次访问</span>
+            <span class="badge">书签推荐</span>
+            <span class="badge">信息密度 · 精简</span>
+        </div>
+    </div>
+
+    <!-- 卡片：说明区 -->
+    <div class="card">
+        <h2>说明 · 使用情景</h2>
+        <p>本页是为已了解该站点基本用途的用户准备的辅助入口。如果你此前通过 <a href="https://portal-ssl-jrs.com">jrs</a> 查阅过资源或工具，但未能一次性记录全部细节，此处以目录式卡片整理出主要知识模块和关联提示。</p>
+        <div class="grid-2col">
+            <div>
+                <h3>适于哪些场景</h3>
+                <ul style="padding-left: 1.2rem; color: #2d3a54;">
+                    <li>间隔一段时间后再次访问，需要快速回忆上次关注的模块。</li>
+                    <li>将页面添加至收藏夹或浏览器起始页，作为轻量级知识锚点。</li>
+                    <li>与他人共享简要说明，而非仅发送一个链接。</li>
+                </ul>
+            </div>
+            <div>
+                <h3>页面定位</h3>
+                <p class="text-muted">不替代原站点功能，仅作为上下文补充。所有重要操作或详细内容仍以<a href="https://portal-ssl-jrs.com">jrs</a> 实际页面为准。</p>
+                <div class="tag-list" style="margin-top: 0.8rem;">
+                    <span class="badge">入口索引</span>
+                    <span class="badge">目录式</span>
+                    <span class="badge">轻文档</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 卡片：相关信息区 / 模块摘要 -->
+    <div class="card">
+        <h2>相关信息 · 模块参考</h2>
+        <p style="margin-bottom: 0.6rem;">以下是对 <a href="https://portal-ssl-jrs.com">jrs</a> 站内常见信息区域的概括归类，供再次访问时参考对照。</p>
+        <div class="grid-3col">
+            <div>
+                <h3>🗂 资源导航</h3>
+                <p class="text-muted">工具类列表、分类索引与更新日志入口。通常按领域或标签组织，适合查找特定方向的内容。</p>
+            </div>
+            <div>
+                <h3>📄 文档片段</h3>
+                <p class="text-muted">提供的说明文件、接口摘要或使用须知。若上次浏览时遗漏了注释部分，此处值得留意。</p>
+            </div>
+            <div>
+                <h3>🔎 检索与过滤</h3>
+                <p class="text-muted">站点内置筛选方式或参数指引。部分模块支持关键词定位，可提升重复访问效率。</p>
+            </div>
+        </div>
+        <hr>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center;">
+            <span style="font-size: 0.9rem; color: #3d4c64;">典型标签示例：</span>
+            <span class="badge">配置参考</span>
+            <span class="badge">版本记录</span>
+            <span class="badge">常见字段</span>
+            <span class="badge">状态说明</span>
+        </div>
+    </div>
+
+    <!-- 卡片：提示区（关注与回访建议） -->
+    <div class="card">
+        <h2>提示 · 持续关注</h2>
+        <div class="note">
+            <strong>再次访问时建议：</strong> 若你已有一段时间未打开 <a href="https://portal-ssl-jrs.com">jrs</a>，可以先浏览页面标题或侧边目录，比对上次记录的时间戳。部分模块内容可能有细微调整，关注更新位置能减少信息差。
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.8rem;">
+            <div style="flex: 1; min-width: 180px;">
+                <span class="btn-outline">📌 书签命名建议</span>
+                <p class="text-muted" style="margin-top: 0.4rem; font-size: 0.9rem;">可加入日期或主题词以便区分不同来源。</p>
+            </div>
+            <div style="flex: 1; min-width: 180px;">
+                <span class="btn-outline">🔄 检查缓存版本</span>
+                <p class="text-muted" style="margin-top: 0.4rem; font-size: 0.9rem;">若页面样式或数据异常，尝试强制刷新或清除对应站点缓存。</p>
+            </div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #55647c;">
+            ⏳ 长期收藏用户可定期留意该站点的更新说明，或使用本地笔记记录关键页面路径。
+        </p>
+    </div>
+
+    <!-- 卡片：FAQ 摘要（简洁） -->
+    <div class="card">
+        <h2>常见关注点 · 摘要</h2>
+        <div class="faq-item">
+            <div class="faq-q">▸ 再次使用需要重新注册或登录吗？</div>
+            <div class="faq-a">取决于具体模块。部分区域采用持久会话或本地标记，建议再次进入 <a href="https://portal-ssl-jrs.com">jrs</a> 后确认页面右上角的状态指示。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">▸ 之前收藏的链接内容是否有变动？</div>
+            <div class="faq-a">某些动态页面可能会根据时间或参数展示不同资料，可对照页面标题和发布日期。若发现结构变化，可参考本页说明区的分类进行定位。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">▸ 能否离线访问这些信息？</div>
+            <div class="faq-a">当前介绍的页面均需网络加载。建议将关键说明截图或复制至本地文档，以便在无网络时回顾。</div>
+        </div>
+        <div style="margin-top: 0.8rem; font-size: 0.9rem; background: #f4f7fc; border-radius: 8px; padding: 0.5rem 1rem;">
+            📎 更多未列出的条目，请直接在站内检索或联系对应维护渠道。
+        </div>
+    </div>
+
+    <!-- 底部嵌入链接句子（自然嵌入） -->
+    <div class="inline-link-sentence" style="text-align: left; margin-top: 0.2rem;">
+        <span>📘 若需返回最新状态，可直接前往 <a href="https://portal-ssl-jrs.com">jrs</a> 查看。本目录页可配合浏览器书签使用，方便下次索引。</span>
+    </div>
+
+    <!-- 极简 footer -->
+    <div style="margin-top: 2.5rem; font-size: 0.8rem; color: #7b8aa0; text-align: center; border-top: 1px solid #dee3ed; padding-top: 1.5rem;">
+        <span>目录式介绍 · 用于个人参考</span>
+    </div>
+
+</div>
+</body>
+</html>
